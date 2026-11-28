@@ -5,12 +5,14 @@ import exceptions.DeplacementException;
 import org.junit.Assert;
 import org.junit.Test;
 import service.RobotManager;
+import strategy.TondeuseDeplacementStrategy;
 
 import static enumerations.EDeplacement.*;
 import static enumerations.EDeplacement.D;
 import static enumerations.EDirection.EAST;
 import static enumerations.EDirection.NORTH;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class TestTondeuse {
 
@@ -19,7 +21,7 @@ public class TestTondeuse {
     @Test
     public void testDeplacementTondeuse() throws DeplacementException {
         Tondeuse tondeuse = new Tondeuse(5, 5, 1, 2, NORTH);
-        manager = new RobotManager(tondeuse);
+        manager = new RobotManager(tondeuse, new TondeuseDeplacementStrategy());
         manager.deplacement(G);
         manager.deplacement(A);
         manager.deplacement(G);
@@ -37,7 +39,7 @@ public class TestTondeuse {
     @Test
     public void testUnAutreDeplacementTondeuse() throws DeplacementException {
         Tondeuse tondeuse = new Tondeuse(5, 5, 3, 3, EAST);
-        manager = new RobotManager(tondeuse);
+        manager = new RobotManager(tondeuse, new TondeuseDeplacementStrategy());
         manager.deplacement(A);
         manager.deplacement(A);
         manager.deplacement(D);
@@ -51,6 +53,30 @@ public class TestTondeuse {
         assertEquals(5, tondeuse.getCaseFinale().getX());
         assertEquals(5, tondeuse.getCaseFinale().getY());
         assertEquals(EAST, tondeuse.getSens());
+    }
+
+    @Test
+    public void testEtatInitialTondeuse() {
+        Tondeuse tondeuse = new Tondeuse(5, 5, 1, 2, NORTH);
+        assertEquals(1, tondeuse.getCaseFinale().getX());
+        assertEquals(2, tondeuse.getCaseFinale().getY());
+        assertEquals(NORTH, tondeuse.getSens());
+    }
+
+    @Test
+    public void testToStringTondeuse() {
+        Tondeuse tondeuse = new Tondeuse(5, 5, 1, 2, NORTH);
+        String s = tondeuse.toString();
+        assertTrue(s.contains("X = 1"));
+        assertTrue(s.contains("Y = 2"));
+        assertTrue(s.contains("NORTH"));
+    }
+
+    @Test(expected = DeplacementException.class)
+    public void testTondeuseSortDeLaPelouse() throws DeplacementException {
+        Tondeuse tondeuse = new Tondeuse(5, 5, 0, 0, NORTH);
+        manager = new RobotManager(tondeuse, new TondeuseDeplacementStrategy());
+        manager.deplacement(A);
     }
 
 }
