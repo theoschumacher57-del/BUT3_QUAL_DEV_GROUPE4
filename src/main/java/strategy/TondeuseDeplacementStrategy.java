@@ -17,5 +17,4 @@ public class TondeuseDeplacementStrategy extends AbstractDeplacementStrategy {
 			throw new DeplacementException("Déplacement Impossible !");
 		}
 	}
-
 }
