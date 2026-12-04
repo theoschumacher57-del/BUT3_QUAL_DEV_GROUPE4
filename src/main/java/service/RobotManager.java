@@ -3,98 +3,32 @@ package service;
 import enumerations.EDeplacement;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
+import strategy.IDeplacementStrategy;
+import strategy.TondeuseDeplacementStrategy;
 
-import static enumerations.EDirection.EAST;
-import static enumerations.EDirection.NORTH;
-import static enumerations.EDirection.SOUTH;
-import static enumerations.EDirection.WEST;
-
+/**
+ * Contexte du pattern Strategy : délègue le déplacement à la stratégie.
+ */
 public class RobotManager {
 
-    private IRobot tondeuse;
+    private final IRobot robot;
+    private IDeplacementStrategy strategy;
 
-    public RobotManager(IRobot tondeuse) {
-        this.tondeuse = tondeuse;
+    /** Par défaut : stratégie tondeuse (compatibilité avec l'existant). */
+    public RobotManager(IRobot robot) {
+        this(robot, new TondeuseDeplacementStrategy());
+    }
+
+    public RobotManager(IRobot robot, IDeplacementStrategy strategy) {
+        this.robot = robot;
+        this.strategy = strategy;
+    }
+
+    public void setStrategy(IDeplacementStrategy strategy) {
+        this.strategy = strategy;
     }
 
     public void deplacement(EDeplacement deplacement) throws DeplacementException {
-        switch (deplacement) {
-            case A:
-                deplacerEnAvant();
-                break;
-            case D:
-                deplacerADroite();
-                break;
-            case G:
-                deplacerAGauche();
-                break;
-            default:
-                break;
-        }
+        strategy.deplacer(robot, deplacement);
     }
-
-    private void deplacerADroite() {
-        switch (this.tondeuse.getSens()) {
-            case NORTH:
-                this.tondeuse.setSens(EAST);
-                break;
-            case EAST:
-                this.tondeuse.setSens(SOUTH);
-                break;
-            case WEST:
-                this.tondeuse.setSens(NORTH);
-                break;
-            case SOUTH:
-                this.tondeuse.setSens(WEST);
-                break;
-            default:
-                break;
-        }
-    }
-
-    private void deplacerAGauche() {
-        switch (this.tondeuse.getSens()) {
-            case NORTH:
-                this.tondeuse.setSens(WEST);
-                break;
-            case EAST:
-                this.tondeuse.setSens(NORTH);
-                break;
-            case WEST:
-                this.tondeuse.setSens(SOUTH);
-                break;
-            case SOUTH:
-                this.tondeuse.setSens(EAST);
-                break;
-            default:
-                break;
-        }
-    }
-
-    private void deplacerEnAvant() throws DeplacementException {
-        int x = this.tondeuse.getCaseFinale().getX();
-        int y = this.tondeuse.getCaseFinale().getY();
-        switch (this.tondeuse.getSens()) {
-            case NORTH:
-                y = y - 1;
-                break;
-            case EAST:
-                x = x + 1;
-                break;
-            case WEST:
-                x = x - 1;
-                break;
-            case SOUTH:
-                y = y + 1;
-                break;
-            default:
-                break;
-        }
-        try {
-            this.tondeuse.setCaseFinale(this.tondeuse.getPelouse().getCase(x, y));
-        } catch (Exception e) {
-            throw new DeplacementException("Déplacement Impossible !");
-        }
-    }
-
 }
