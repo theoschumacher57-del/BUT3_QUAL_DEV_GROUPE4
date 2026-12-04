@@ -8,6 +8,12 @@
   
   <properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+	  	<sonar.organization>theoschumacher57-del</sonar.organization>
+	  	<sonar.projectKey>BUT3_QUAL_DEV_GROUPE4</sonar.projectKey>
+	 	 <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+	  	<sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
+	  	<sonar.qualitygate.wait>true</sonar.qualitygate.wait>
 	</properties>
 
 	<dependencies>
@@ -35,6 +41,26 @@
 					<source>1.8</source>
 					<target>1.8</target>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.13</version>
+				<executions>
+					<execution>
+						<id>prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>report</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
