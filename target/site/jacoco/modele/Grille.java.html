@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Grille.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Robot</a> &gt; <a href="index.source.html" class="el_package">modele</a> &gt; <span class="el_source">Grille.java</span></div><h1>Grille.java</h1><pre class="source lang-java linenums">package modele;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Grille {
+
+	// Une grille contient un ensemble de cases.
+	private List&lt;Case&gt; cases;
+
+	private int lignes;
+	private int colonnes;
+	
+	// Un tableau de 5 x 5 contient 36 éléments.
+	public int getTaille( ) {
+<span class="fc" id="L16">		return cases.size();</span>
+	}
+
+	/*
+	 * @return : La case de coordonnées x et y.
+	 */
+	public Case getCase(int x, int y) {
+<span class="fc" id="L23">		return this.cases.get((x * cases.get(cases.size() - 1).getY()) + x + y);</span>
+	}
+
+	/*
+	 * @return : true si la case (x, y) est bien dans la grille.
+	 */
+	public boolean contient(int x, int y) {
+<span class="fc bfc" id="L30" title="All 8 branches covered.">		return x &gt;= 0 &amp;&amp; x &lt;= lignes &amp;&amp; y &gt;= 0 &amp;&amp; y &lt;= colonnes;</span>
+	}
+
+<span class="fc" id="L33">	public Grille(int lignes, int colonnes) {</span>
+<span class="fc" id="L34">		this.lignes = lignes;</span>
+<span class="fc" id="L35">		this.colonnes = colonnes;</span>
+<span class="fc" id="L36">		initGrille(lignes, colonnes);</span>
+<span class="fc" id="L37">	}</span>
+
+	/*
+	 * Initialisation de la grille ...
+	 */
+	private void initGrille(int lignes, int colonnes) {
+<span class="fc" id="L43">		cases = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">		for (int x = 0; x &lt;= lignes; x++) {</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">			for (int y = 0; y &lt;= colonnes; y++) {</span>
+<span class="fc" id="L46">				Case element = new Case(x, y);</span>
+<span class="fc" id="L47">				cases.add(element);</span>
+			}
+		}
+<span class="fc" id="L50">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

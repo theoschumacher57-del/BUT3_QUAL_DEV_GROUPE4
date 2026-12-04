@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TondeuseDeplacementStrategy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Robot</a> &gt; <a href="index.source.html" class="el_package">strategy</a> &gt; <span class="el_source">TondeuseDeplacementStrategy.java</span></div><h1>TondeuseDeplacementStrategy.java</h1><pre class="source lang-java linenums">package strategy;
+
+import enumerations.EDeplacement;
+import exceptions.DeplacementException;
+import interfaces.IRobot;
+
+/**
+ * Déplacement d'une tondeuse : quart de tour à gauche/droite, avance d'une
+ * case. Sortir de la pelouse est une erreur (DeplacementException).
+ */
+<span class="fc" id="L11">public class TondeuseDeplacementStrategy implements IDeplacementStrategy {</span>
+
+	@Override
+	public void deplacer(IRobot robot, EDeplacement deplacement) throws DeplacementException {
+<span class="pc bpc" id="L15" title="1 of 4 branches missed.">		switch (deplacement) {</span>
+		case A:
+<span class="fc" id="L17">			avancer(robot);</span>
+<span class="fc" id="L18">			break;</span>
+		case D:
+<span class="fc" id="L20">			robot.setSens(robot.getSens().droite());</span>
+<span class="fc" id="L21">			break;</span>
+		case G:
+<span class="fc" id="L23">			robot.setSens(robot.getSens().gauche());</span>
+<span class="fc" id="L24">			break;</span>
+		default:
+			break;
+		}
+<span class="fc" id="L28">	}</span>
+
+	private void avancer(IRobot robot) throws DeplacementException {
+<span class="fc" id="L31">		int x = robot.getCaseFinale().getX();</span>
+<span class="fc" id="L32">		int y = robot.getCaseFinale().getY();</span>
+<span class="pc bpc" id="L33" title="1 of 5 branches missed.">		switch (robot.getSens()) {</span>
+		case NORTH:
+<span class="fc" id="L35">			y = y - 1;</span>
+<span class="fc" id="L36">			break;</span>
+		case EAST:
+<span class="fc" id="L38">			x = x + 1;</span>
+<span class="fc" id="L39">			break;</span>
+		case WEST:
+<span class="fc" id="L41">			x = x - 1;</span>
+<span class="fc" id="L42">			break;</span>
+		case SOUTH:
+<span class="fc" id="L44">			y = y + 1;</span>
+<span class="fc" id="L45">			break;</span>
+		default:
+			break;
+		}
+		try {
+<span class="fc" id="L50">			robot.setCaseFinale(robot.getPelouse().getCase(x, y));</span>
+<span class="fc" id="L51">		} catch (Exception e) {</span>
+<span class="fc" id="L52">			throw new DeplacementException(&quot;Déplacement Impossible !&quot;);</span>
+<span class="fc" id="L53">		}</span>
+<span class="fc" id="L54">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

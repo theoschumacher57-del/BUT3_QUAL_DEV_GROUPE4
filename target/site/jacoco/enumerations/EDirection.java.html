@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EDirection.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Robot</a> &gt; <a href="index.source.html" class="el_package">enumerations</a> &gt; <span class="el_source">EDirection.java</span></div><h1>EDirection.java</h1><pre class="source lang-java linenums">package enumerations;
+
+<span class="fc" id="L3">public enum EDirection {</span>
+
+<span class="fc" id="L5">	NORTH(&quot;N&quot;), EAST(&quot;E&quot;), WEST(&quot;W&quot;), SOUTH(&quot;S&quot;);</span>
+
+	private final String code;
+
+	protected String getCode() {
+<span class="nc" id="L10">		return code;</span>
+	}
+
+<span class="fc" id="L13">	EDirection(String code) {</span>
+<span class="fc" id="L14">		this.code = code;</span>
+<span class="fc" id="L15">	}</span>
+
+	/**
+	 * @return la direction obtenue après un quart de tour à droite.
+	 */
+	public EDirection droite() {
+<span class="fc bfc" id="L21" title="All 4 branches covered.">		switch (this) {</span>
+		case NORTH:
+<span class="fc" id="L23">			return EAST;</span>
+		case EAST:
+<span class="fc" id="L25">			return SOUTH;</span>
+		case SOUTH:
+<span class="fc" id="L27">			return WEST;</span>
+		default:
+<span class="fc" id="L29">			return NORTH;</span>
+		}
+	}
+
+	/**
+	 * @return la direction obtenue après un quart de tour à gauche.
+	 */
+	public EDirection gauche() {
+<span class="fc bfc" id="L37" title="All 4 branches covered.">		switch (this) {</span>
+		case NORTH:
+<span class="fc" id="L39">			return WEST;</span>
+		case WEST:
+<span class="fc" id="L41">			return SOUTH;</span>
+		case SOUTH:
+<span class="fc" id="L43">			return EAST;</span>
+		default:
+<span class="fc" id="L45">			return NORTH;</span>
+		}
+	}
+
+	/**
+	 * @return la direction opposée (demi-tour).
+	 */
+	public EDirection oppose() {
+<span class="fc" id="L53">		return this.droite().droite();</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
