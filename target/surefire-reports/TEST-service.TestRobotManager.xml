@@ -12,7 +12,7 @@
     <property name="user.country" value="FR"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="/Users/t-o/Library/Java/JavaVirtualMachines/openjdk-27/Contents/Home/lib"/>
-    <property name="sun.java.command" value="/Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/surefire/surefirebooter-20261204152116729_3.jar /Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/surefire 2026-12-04T15-21-16_219-jvmRun1 surefire-20261204152116729_1tmp surefire_0-20261204152116729_2tmp"/>
+    <property name="sun.java.command" value="/Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/surefire/surefirebooter-20261206141819373_3.jar /Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/surefire 2026-12-06T14-18-19_337-jvmRun1 surefire-20261206141819373_1tmp surefire_0-20261206141819373_2tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/test-classes:/Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/classes:/Users/t-o/.m2/repository/junit/junit/4.4/junit-4.4.jar:/Users/t-o/.m2/repository/org/mockito/mockito-all/1.10.19/mockito-all-1.10.19.jar:"/>
@@ -30,7 +30,7 @@
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="apple.awt.application.name" value="ForkedBooter"/>
-    <property name="surefire.real.class.path" value="/Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/surefire/surefirebooter-20261204152116729_3.jar"/>
+    <property name="surefire.real.class.path" value="/Users/t-o/BUT/QualDev/BUT3_QUAL_DEV_GROUPE4/target/surefire/surefirebooter-20261206141819373_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.runtime.version" value="27+35-2325"/>
@@ -63,8 +63,8 @@
     <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.class.version" value="71.0"/>
   </properties>
-  <testcase name="testConstructeurParDefautUtiliseLaStrategieTondeuse" classname="service.TestRobotManager" time="0.0"/>
   <testcase name="testLeManagerDelegueALaStrategie" classname="service.TestRobotManager" time="0.0"/>
   <testcase name="testSetStrategyChangeLeComportement" classname="service.TestRobotManager" time="0.0"/>
   <testcase name="testMemeInstructionDeuxComportementsDifferents" classname="service.TestRobotManager" time="0.0"/>
+  <testcase name="testConstructeurParDefautUtiliseLaStrategieTondeuse" classname="service.TestRobotManager" time="0.0"/>
 </testsuite>
