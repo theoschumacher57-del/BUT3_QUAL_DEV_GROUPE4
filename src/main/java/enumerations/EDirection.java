@@ -2,16 +2,28 @@ package enumerations;
 
 public enum EDirection {
 
-	NORTH("N"), EAST("E"), WEST("W"), SOUTH("S");
+	NORTH("N", 0, -1), EAST("E", 1, 0), WEST("W", -1, 0), SOUTH("S", 0, 1);
 
 	private final String code;
+	private final int dx;
+	private final int dy;
+
+	EDirection(String code, int dx, int dy) {
+		this.code = code;
+		this.dx = dx;
+		this.dy = dy;
+	}
 
 	protected String getCode() {
 		return code;
 	}
 
-	EDirection(String code) {
-		this.code = code;
+	public int getDx() {
+		return dx;
+	}
+
+	public int getDy() {
+		return dy;
 	}
 
 	/**

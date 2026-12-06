@@ -20,11 +20,20 @@ public class RobotManager {
     }
 
     public RobotManager(IRobot robot, IDeplacementStrategy strategy) {
+        if (robot == null) {
+            throw new IllegalArgumentException("Le robot est obligatoire.");
+        }
+        if (strategy == null) {
+            throw new IllegalArgumentException("La stratégie est obligatoire.");
+        }
         this.robot = robot;
         this.strategy = strategy;
     }
 
     public void setStrategy(IDeplacementStrategy strategy) {
+        if (strategy == null) {
+            throw new IllegalArgumentException("La stratégie est obligatoire.");
+        }
         this.strategy = strategy;
     }
 

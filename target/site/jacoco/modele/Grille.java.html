@@ -3,50 +3,61 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Grille {
+import interfaces.IGrille;
+
+public class Grille implements IGrille {
 
 	// Une grille contient un ensemble de cases.
 	private List&lt;Case&gt; cases;
 
-	private int lignes;
-	private int colonnes;
-	
+	private final int lignes;
+	private final int colonnes;
+
+<span class="fc" id="L16">	public Grille(int lignes, int colonnes) {</span>
+<span class="pc bpc" id="L17" title="2 of 4 branches missed.">		if (lignes &lt; 0 || colonnes &lt; 0) {</span>
+<span class="nc" id="L18">			throw new IllegalArgumentException(&quot;Les dimensions de la grille doivent être positives ou nulles.&quot;);</span>
+		}
+<span class="fc" id="L20">		this.lignes = lignes;</span>
+<span class="fc" id="L21">		this.colonnes = colonnes;</span>
+<span class="fc" id="L22">		initGrille(lignes, colonnes);</span>
+<span class="fc" id="L23">	}</span>
+
 	// Un tableau de 5 x 5 contient 36 éléments.
-	public int getTaille( ) {
-<span class="fc" id="L16">		return cases.size();</span>
+	@Override
+	public int getTaille() {
+<span class="fc" id="L28">		return cases.size();</span>
 	}
 
 	/*
 	 * @return : La case de coordonnées x et y.
 	 */
+	@Override
 	public Case getCase(int x, int y) {
-<span class="fc" id="L23">		return this.cases.get((x * cases.get(cases.size() - 1).getY()) + x + y);</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">		if (!contient(x, y)) {</span>
+<span class="fc" id="L37">			throw new IllegalArgumentException(&quot;Coordonnées hors grille : (&quot; + x + &quot;, &quot; + y + &quot;)&quot;);</span>
+		}
+<span class="fc" id="L39">		return this.cases.get((x * (colonnes + 1)) + y);</span>
 	}
 
 	/*
 	 * @return : true si la case (x, y) est bien dans la grille.
 	 */
+	@Override
 	public boolean contient(int x, int y) {
-<span class="fc bfc" id="L30" title="All 8 branches covered.">		return x &gt;= 0 &amp;&amp; x &lt;= lignes &amp;&amp; y &gt;= 0 &amp;&amp; y &lt;= colonnes;</span>
+<span class="fc bfc" id="L47" title="All 8 branches covered.">		return x &gt;= 0 &amp;&amp; x &lt;= lignes &amp;&amp; y &gt;= 0 &amp;&amp; y &lt;= colonnes;</span>
 	}
-
-<span class="fc" id="L33">	public Grille(int lignes, int colonnes) {</span>
-<span class="fc" id="L34">		this.lignes = lignes;</span>
-<span class="fc" id="L35">		this.colonnes = colonnes;</span>
-<span class="fc" id="L36">		initGrille(lignes, colonnes);</span>
-<span class="fc" id="L37">	}</span>
 
 	/*
 	 * Initialisation de la grille ...
 	 */
 	private void initGrille(int lignes, int colonnes) {
-<span class="fc" id="L43">		cases = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L44" title="All 2 branches covered.">		for (int x = 0; x &lt;= lignes; x++) {</span>
-<span class="fc bfc" id="L45" title="All 2 branches covered.">			for (int y = 0; y &lt;= colonnes; y++) {</span>
-<span class="fc" id="L46">				Case element = new Case(x, y);</span>
-<span class="fc" id="L47">				cases.add(element);</span>
+<span class="fc" id="L54">		cases = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">		for (int x = 0; x &lt;= lignes; x++) {</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">			for (int y = 0; y &lt;= colonnes; y++) {</span>
+<span class="fc" id="L57">				Case element = new Case(x, y);</span>
+<span class="fc" id="L58">				cases.add(element);</span>
 			}
 		}
-<span class="fc" id="L50">	}</span>
+<span class="fc" id="L61">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

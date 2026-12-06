@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DroneNavigator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Robot</a> &gt; <a href="index.source.html" class="el_package">service</a> &gt; <span class="el_source">DroneNavigator.java</span></div><h1>DroneNavigator.java</h1><pre class="source lang-java linenums">package service;
+
+import enumerations.ECommandeDrone;
+import exceptions.DeplacementException;
+import interfaces.IDrone;
+import interfaces.IDroneNavigator;
+import interfaces.IDronePilot;
+import modele.Position3D;
+
+/**
+ * Service dédié à la navigation autonome 3D d'un drone (US8 et US9).
+ */
+public class DroneNavigator implements IDroneNavigator {
+
+    private static final int ALTITUDE_SOL = 0;
+
+    private final IDronePilot pilot;
+
+<span class="fc" id="L19">    public DroneNavigator(IDronePilot pilot) {</span>
+<span class="pc bpc" id="L20" title="1 of 2 branches missed.">        if (pilot == null) {</span>
+<span class="nc" id="L21">            throw new IllegalArgumentException(&quot;Le pilote du drone est obligatoire.&quot;);</span>
+        }
+<span class="fc" id="L23">        this.pilot = pilot;</span>
+<span class="fc" id="L24">    }</span>
+
+    @Override
+    public void allerVers(Position3D cible) throws DeplacementException {
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if (cible == null) {</span>
+<span class="fc" id="L29">            throw new DeplacementException(&quot;Déplacement impossible : la position cible est nulle.&quot;);</span>
+        }
+<span class="fc" id="L31">        IDrone drone = pilot.getDrone();</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (!drone.getPerimetre().contient(cible)) {</span>
+<span class="fc" id="L33">            throw new DeplacementException(&quot;Déplacement impossible : &quot; + cible</span>
+                    + &quot; est hors du périmètre autorisé.&quot;);
+        }
+
+<span class="fc" id="L37">        Position3D actuelle = drone.getPosition();</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (actuelle.equals(cible)) {</span>
+<span class="fc" id="L39">            return;</span>
+        }
+
+<span class="pc bpc" id="L42" title="1 of 4 branches missed.">        boolean deplacementHorizontal = actuelle.getX() != cible.getX() || actuelle.getY() != cible.getY();</span>
+
+        // Décollage automatique si le drone est au sol et doit bouger ou monter
+<span class="pc bpc" id="L45" title="3 of 6 branches missed.">        if (!drone.estEnVol() &amp;&amp; (deplacementHorizontal || cible.getZ() &gt; ALTITUDE_SOL)) {</span>
+<span class="fc" id="L46">            pilot.commande(ECommandeDrone.DECOLLER);</span>
+        }
+
+<span class="fc bfc" id="L49" title="All 4 branches covered.">        int altitudeCroisiere = (deplacementHorizontal &amp;&amp; cible.getZ() == ALTITUDE_SOL)</span>
+<span class="fc" id="L50">                ? drone.getPosition().getZ()</span>
+<span class="fc" id="L51">                : cible.getZ();</span>
+
+<span class="fc" id="L53">        ajusterAltitude(altitudeCroisiere);</span>
+<span class="fc" id="L54">        deplacerHorizontalement(cible.getX(), cible.getY());</span>
+
+<span class="fc bfc" id="L56" title="All 4 branches covered.">        if (cible.getZ() == ALTITUDE_SOL &amp;&amp; drone.estEnVol()) {</span>
+<span class="fc" id="L57">            pilot.commande(ECommandeDrone.ATTERRIR);</span>
+        }
+<span class="fc" id="L59">    }</span>
+
+    @Override
+    public void retourPointDeDepart() throws DeplacementException {
+<span class="fc" id="L63">        Position3D depart = pilot.getDrone().getPositionDepart();</span>
+<span class="fc" id="L64">        Position3D cibleSol = new Position3D(depart.getX(), depart.getY(), ALTITUDE_SOL);</span>
+<span class="fc" id="L65">        allerVers(cibleSol);</span>
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">        if (pilot.getDrone().estEnVol()) {</span>
+<span class="nc" id="L67">            pilot.commande(ECommandeDrone.ATTERRIR);</span>
+        }
+<span class="fc" id="L69">    }</span>
+
+    private void ajusterAltitude(int zCible) throws DeplacementException {
+<span class="fc" id="L72">        IDrone drone = pilot.getDrone();</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        while (drone.getPosition().getZ() &lt; zCible) {</span>
+<span class="fc" id="L74">            pilot.commande(ECommandeDrone.MONTER);</span>
+        }
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        while (drone.getPosition().getZ() &gt; zCible) {</span>
+<span class="fc" id="L77">            pilot.commande(ECommandeDrone.DESCENDRE);</span>
+        }
+<span class="fc" id="L79">    }</span>
+
+    private void deplacerHorizontalement(int xCible, int yCible) throws DeplacementException {
+<span class="fc" id="L82">        IDrone drone = pilot.getDrone();</span>
+<span class="fc bfc" id="L83" title="All 4 branches covered.">        while (drone.getPosition().getX() != xCible || drone.getPosition().getY() != yCible) {</span>
+<span class="fc" id="L84">            int dx = Integer.compare(xCible, drone.getPosition().getX());</span>
+<span class="fc" id="L85">            int dy = Integer.compare(yCible, drone.getPosition().getY());</span>
+<span class="fc" id="L86">            pilot.commande(ECommandeDrone.trouverDeplacement(dx, dy, 0));</span>
+<span class="fc" id="L87">        }</span>
+<span class="fc" id="L88">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

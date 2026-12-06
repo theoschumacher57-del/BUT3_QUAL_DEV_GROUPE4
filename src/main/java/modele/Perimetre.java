@@ -1,6 +1,8 @@
 package modele;
 
-public final class Perimetre {
+import interfaces.IPerimetre;
+
+public final class Perimetre implements IPerimetre {
 
     private final Position3D min;
     private final Position3D max;
@@ -17,6 +19,7 @@ public final class Perimetre {
         this.max = max;
     }
 
+    @Override
     public boolean contient(Position3D position) {
         return position != null
                 && position.getX() >= min.getX() && position.getX() <= max.getX()
@@ -24,10 +27,12 @@ public final class Perimetre {
                 && position.getZ() >= min.getZ() && position.getZ() <= max.getZ();
     }
 
+    @Override
     public Position3D getMin() {
         return min;
     }
 
+    @Override
     public Position3D getMax() {
         return max;
     }

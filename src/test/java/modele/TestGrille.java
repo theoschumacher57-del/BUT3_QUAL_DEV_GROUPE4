@@ -58,4 +58,14 @@ public class TestGrille {
         Assert.assertFalse(grille.contient(6, 6));
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetCaseHorsBornesNegativesRefuse() {
+        grille.getCase(1, -1);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetCaseHorsBornesSuperieuresRefuse() {
+        grille.getCase(6, 0);
+    }
+
 }

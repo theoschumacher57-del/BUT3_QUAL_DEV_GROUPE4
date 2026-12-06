@@ -11,10 +11,10 @@ import interfaces.IRobot;
 
 	@Override
 	protected void appliquerDeplacement(IRobot robot, int x, int y) {
-<span class="fc bfc" id="L14" title="All 2 branches covered.">		if(robot.getPelouse().contient(x, y)){</span>
+<span class="fc bfc" id="L14" title="All 2 branches covered.">		if (robot.getPelouse().contient(x, y)) {</span>
 <span class="fc" id="L15">			robot.setCaseFinale(robot.getPelouse().getCase(x, y));</span>
-		}else{
-<span class="fc" id="L17">			robot.setSens(robot.getSens().droite().droite());</span>
+		} else {
+<span class="fc" id="L17">			robot.setSens(robot.getSens().oppose());</span>
 		}
 <span class="fc" id="L19">	}</span>
 }

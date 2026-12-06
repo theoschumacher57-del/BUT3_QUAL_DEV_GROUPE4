@@ -64,4 +64,15 @@ public class TestECommandeDrone {
         assertTrue(ECommandeDrone.MONTER.estDeplacement());
         assertTrue(ECommandeDrone.SUD_OUEST.estDeplacement());
     }
+
+    @Test
+    public void testTrouverDeplacementParVecteur() {
+        assertEquals(ECommandeDrone.NORD_EST, ECommandeDrone.trouverDeplacement(1, -1, 0));
+        assertEquals(ECommandeDrone.MONTER, ECommandeDrone.trouverDeplacement(0, 0, 1));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testTrouverDeplacementInvalideRefuse() {
+        ECommandeDrone.trouverDeplacement(0, 0, 0);
+    }
 }

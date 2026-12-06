@@ -2,31 +2,43 @@
 
 <span class="fc" id="L3">public enum EDirection {</span>
 
-<span class="fc" id="L5">	NORTH(&quot;N&quot;), EAST(&quot;E&quot;), WEST(&quot;W&quot;), SOUTH(&quot;S&quot;);</span>
+<span class="fc" id="L5">	NORTH(&quot;N&quot;, 0, -1), EAST(&quot;E&quot;, 1, 0), WEST(&quot;W&quot;, -1, 0), SOUTH(&quot;S&quot;, 0, 1);</span>
 
 	private final String code;
+	private final int dx;
+	private final int dy;
+
+<span class="fc" id="L11">	EDirection(String code, int dx, int dy) {</span>
+<span class="fc" id="L12">		this.code = code;</span>
+<span class="fc" id="L13">		this.dx = dx;</span>
+<span class="fc" id="L14">		this.dy = dy;</span>
+<span class="fc" id="L15">	}</span>
 
 	protected String getCode() {
-<span class="nc" id="L10">		return code;</span>
+<span class="nc" id="L18">		return code;</span>
 	}
 
-<span class="fc" id="L13">	EDirection(String code) {</span>
-<span class="fc" id="L14">		this.code = code;</span>
-<span class="fc" id="L15">	}</span>
+	public int getDx() {
+<span class="fc" id="L22">		return dx;</span>
+	}
+
+	public int getDy() {
+<span class="fc" id="L26">		return dy;</span>
+	}
 
 	/**
 	 * @return la direction obtenue après un quart de tour à droite.
 	 */
 	public EDirection droite() {
-<span class="fc bfc" id="L21" title="All 4 branches covered.">		switch (this) {</span>
+<span class="fc bfc" id="L33" title="All 4 branches covered.">		switch (this) {</span>
 		case NORTH:
-<span class="fc" id="L23">			return EAST;</span>
+<span class="fc" id="L35">			return EAST;</span>
 		case EAST:
-<span class="fc" id="L25">			return SOUTH;</span>
+<span class="fc" id="L37">			return SOUTH;</span>
 		case SOUTH:
-<span class="fc" id="L27">			return WEST;</span>
+<span class="fc" id="L39">			return WEST;</span>
 		default:
-<span class="fc" id="L29">			return NORTH;</span>
+<span class="fc" id="L41">			return NORTH;</span>
 		}
 	}
 
@@ -34,15 +46,15 @@
 	 * @return la direction obtenue après un quart de tour à gauche.
 	 */
 	public EDirection gauche() {
-<span class="fc bfc" id="L37" title="All 4 branches covered.">		switch (this) {</span>
+<span class="fc bfc" id="L49" title="All 4 branches covered.">		switch (this) {</span>
 		case NORTH:
-<span class="fc" id="L39">			return WEST;</span>
+<span class="fc" id="L51">			return WEST;</span>
 		case WEST:
-<span class="fc" id="L41">			return SOUTH;</span>
+<span class="fc" id="L53">			return SOUTH;</span>
 		case SOUTH:
-<span class="fc" id="L43">			return EAST;</span>
+<span class="fc" id="L55">			return EAST;</span>
 		default:
-<span class="fc" id="L45">			return NORTH;</span>
+<span class="fc" id="L57">			return NORTH;</span>
 		}
 	}
 
@@ -50,7 +62,7 @@
 	 * @return la direction opposée (demi-tour).
 	 */
 	public EDirection oppose() {
-<span class="fc" id="L53">		return this.droite().droite();</span>
+<span class="fc" id="L65">		return this.droite().droite();</span>
 	}
 
 }

@@ -11,11 +11,10 @@ import interfaces.IRobot;
 
 	@Override
 	protected void appliquerDeplacement(IRobot robot, int x, int y) throws DeplacementException {
-		try {
-<span class="fc" id="L15">			robot.setCaseFinale(robot.getPelouse().getCase(x, y));</span>
-<span class="fc" id="L16">		} catch (Exception e) {</span>
-<span class="fc" id="L17">			throw new DeplacementException(&quot;Déplacement Impossible !&quot;);</span>
-<span class="fc" id="L18">		}</span>
-<span class="fc" id="L19">	}</span>
+<span class="fc bfc" id="L14" title="All 2 branches covered.">		if (!robot.getPelouse().contient(x, y)) {</span>
+<span class="fc" id="L15">			throw new DeplacementException(&quot;Déplacement Impossible !&quot;);</span>
+		}
+<span class="fc" id="L17">		robot.setCaseFinale(robot.getPelouse().getCase(x, y));</span>
+<span class="fc" id="L18">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

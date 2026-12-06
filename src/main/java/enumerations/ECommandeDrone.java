@@ -1,20 +1,19 @@
 package enumerations;
 
-
 public enum ECommandeDrone {
 
     DECOLLER, ATTERRIR, STATIONNAIRE,
 
-    //déplacements horizontaux (X, Y)
+    // déplacements horizontaux (X, Y)
     NORD(0, -1, 0), SUD(0, 1, 0), EST(1, 0, 0), OUEST(-1, 0, 0),
 
-    //déplacements verticaux (Z)
+    // déplacements verticaux (Z)
     MONTER(0, 0, 1), DESCENDRE(0, 0, -1),
 
-    //déplacements diagonaux
+    // déplacements diagonaux
     NORD_EST(1, -1, 0), NORD_OUEST(-1, -1, 0), SUD_EST(1, 1, 0), SUD_OUEST(-1, 1, 0),
 
-    //rotation sur place
+    // rotation sur place
     PIVOTER_GAUCHE, PIVOTER_DROITE;
 
     private final int dx;
@@ -48,5 +47,17 @@ public enum ECommandeDrone {
      */
     public boolean estDeplacement() {
         return dx != 0 || dy != 0 || dz != 0;
+    }
+
+    /**
+     * Recherche la commande de déplacement correspondant au vecteur unitaire donné.
+     */
+    public static ECommandeDrone trouverDeplacement(int dx, int dy, int dz) {
+        for (ECommandeDrone commande : values()) {
+            if (commande.estDeplacement() && commande.dx == dx && commande.dy == dy && commande.dz == dz) {
+                return commande;
+            }
+        }
+        throw new IllegalArgumentException("Aucune commande de déplacement pour (" + dx + ", " + dy + ", " + dz + ").");
     }
 }

@@ -2,8 +2,6 @@ package interfaces;
 
 import enumerations.EDirection;
 import modele.Case;
-import modele.Grille;
-
 
 public interface IRobot {
     EDirection getSens();
@@ -14,5 +12,5 @@ public interface IRobot {
 
     void setCaseFinale(Case caseFinale);
 
-    Grille getPelouse();
+    IGrille getPelouse();
 }

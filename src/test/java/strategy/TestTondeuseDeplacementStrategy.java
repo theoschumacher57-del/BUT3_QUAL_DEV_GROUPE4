@@ -80,6 +80,11 @@ public class TestTondeuseDeplacementStrategy {
 	}
 
 	@Test(expected = DeplacementException.class)
+	public void testSortieParLeNordSurColonneIntermediaire() throws DeplacementException {
+		strategy.deplacer(new Tondeuse(5, 5, 1, 0, NORTH), A);
+	}
+
+	@Test(expected = DeplacementException.class)
 	public void testSortieParLOuest() throws DeplacementException {
 		strategy.deplacer(new Tondeuse(5, 5, 0, 0, WEST), A);
 	}

@@ -15,6 +15,7 @@ import org.junit.Test;
 
 import enumerations.ECommandeDrone;
 import exceptions.DeplacementException;
+import interfaces.IDrone;
 import modele.Drone;
 import modele.Perimetre;
 import modele.Position3D;
@@ -27,10 +28,10 @@ public class TestDroneManager {
     /** Fausse stratégie qui se contente de noter les commandes reçues. */
     private static class StrategieEspionne implements IDroneStrategy {
         private final List<ECommandeDrone> commandesRecues = new ArrayList<ECommandeDrone>();
-        private Drone droneRecu;
+        private IDrone droneRecu;
 
         @Override
-        public void executer(Drone drone, ECommandeDrone commande) {
+        public void executer(IDrone drone, ECommandeDrone commande) {
             this.droneRecu = drone;
             commandesRecues.add(commande);
         }

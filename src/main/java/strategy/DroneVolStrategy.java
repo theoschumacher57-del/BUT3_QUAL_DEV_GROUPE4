@@ -1,8 +1,11 @@
 package strategy;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import enumerations.ECommandeDrone;
 import exceptions.DeplacementException;
-import modele.Drone;
+import interfaces.IDrone;
 import modele.Position3D;
 
 /**
@@ -18,49 +21,62 @@ public class DroneVolStrategy implements IDroneStrategy {
 
     public static final int ALTITUDE_SOL = 0;
 
+    @FunctionalInterface
+    protected interface ActionDrone {
+        void executer(IDrone drone) throws DeplacementException;
+    }
+
+    private final Map<ECommandeDrone, ActionDrone> actions = new EnumMap<>(ECommandeDrone.class);
+
+    public DroneVolStrategy() {
+        enregistrerAction(ECommandeDrone.DECOLLER, this::decoller);
+        enregistrerAction(ECommandeDrone.ATTERRIR, this::atterrir);
+        enregistrerAction(ECommandeDrone.PIVOTER_GAUCHE, drone -> drone.setSens(drone.getSens().gauche()));
+        enregistrerAction(ECommandeDrone.PIVOTER_DROITE, drone -> drone.setSens(drone.getSens().droite()));
+        enregistrerAction(ECommandeDrone.STATIONNAIRE, drone -> {
+            // Vol stationnaire : le drone maintient sa position, rien ne change.
+        });
+    }
+
+    protected final void enregistrerAction(ECommandeDrone commande, ActionDrone action) {
+        if (commande == null || action == null) {
+            throw new IllegalArgumentException("La commande et son action sont obligatoires.");
+        }
+        actions.put(commande, action);
+    }
+
     @Override
-    public void executer(Drone drone, ECommandeDrone commande) throws DeplacementException {
+    public void executer(IDrone drone, ECommandeDrone commande) throws DeplacementException {
+        if (drone == null || commande == null) {
+            throw new IllegalArgumentException("Le drone et la commande sont obligatoires.");
+        }
         if (commande.estDeplacement()) {
             deplacer(drone, commande);
             return;
         }
-        switch (commande) {
-            case DECOLLER:
-                decoller(drone);
-                break;
-            case ATTERRIR:
-                atterrir(drone);
-                break;
-            case PIVOTER_GAUCHE:
-                drone.setSens(drone.getSens().gauche());
-                break;
-            case PIVOTER_DROITE:
-                drone.setSens(drone.getSens().droite());
-                break;
-            case STATIONNAIRE:
-            default:
-                // Vol stationnaire : le drone maintient sa position, rien ne change.
-                break;
+        ActionDrone action = actions.get(commande);
+        if (action != null) {
+            action.executer(drone);
         }
     }
 
-    private void decoller(Drone drone) throws DeplacementException {
+    private void decoller(IDrone drone) throws DeplacementException {
         if (drone.estEnVol()) {
             throw new DeplacementException("Décollage impossible : le drone est déjà en vol.");
         }
         changerAltitude(drone, ALTITUDE_DECOLLAGE);
     }
 
-    private void atterrir(Drone drone) throws DeplacementException {
+    private void atterrir(IDrone drone) throws DeplacementException {
         changerAltitude(drone, ALTITUDE_SOL);
     }
 
-    private void changerAltitude(Drone drone, int altitude) throws DeplacementException {
+    private void changerAltitude(IDrone drone, int altitude) throws DeplacementException {
         Position3D actuelle = drone.getPosition();
         allerA(drone, new Position3D(actuelle.getX(), actuelle.getY(), altitude));
     }
 
-    private void deplacer(Drone drone, ECommandeDrone commande) throws DeplacementException {
+    private void deplacer(IDrone drone, ECommandeDrone commande) throws DeplacementException {
         if (!drone.estEnVol()) {
             throw new DeplacementException("Déplacement impossible : le drone est au sol, il doit d'abord décoller.");
         }
@@ -70,7 +86,7 @@ public class DroneVolStrategy implements IDroneStrategy {
                 actuelle.getZ() + commande.getDz()));
     }
 
-    private void allerA(Drone drone, Position3D nouvelle) throws DeplacementException {
+    private void allerA(IDrone drone, Position3D nouvelle) throws DeplacementException {
         if (!drone.getPerimetre().contient(nouvelle)) {
             throw new DeplacementException("Déplacement impossible : " + nouvelle
                     + " est hors du périmètre autorisé.");
