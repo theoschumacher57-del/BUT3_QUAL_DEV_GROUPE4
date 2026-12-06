@@ -49,4 +49,11 @@ public class TestEDirection {
 			assertEquals(d, d.gauche().droite());
 		}
 	}
+
+	@Test
+	public void testCodesEtVecteurs() {
+		assertEquals("N", NORTH.getCode());
+		assertEquals(0, NORTH.getDx());
+		assertEquals(-1, NORTH.getDy());
+	}
 }

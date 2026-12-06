@@ -6,43 +6,37 @@ import static enumerations.EDeplacement.G;
 import static enumerations.EDirection.EAST;
 import static enumerations.EDirection.NORTH;
 
+import enumerations.EDeplacement;
+import exceptions.DeplacementException;
+import interfaces.IGrille;
+import modele.Grille;
 import modele.Tondeuse;
+import service.RobotManager;
+import strategy.TondeuseDeplacementStrategy;
 
-public class DemarreTondeuse {
+public final class DemarreTondeuse {
 
-	public static void main(String[] args) {
-		// Attention n'est pas SOLID (SRP).
-		// TODO : Faire une classe manager qui encapsule les concepts de SOLID.
-//		Tondeuse tondeuse1 = new Tondeuse(5, 5, 1, 2, NORTH);
-//		Tondeuse tondeuse2 = new Tondeuse(5, 5, 3, 3, EAST);
-		/*
-		try {
-			// TODO : Lire un fichier qui contient la séquence et qui l'exécute.
-			tondeuse1.deplacement(G);
-			tondeuse1.deplacement(A);
-			tondeuse1.deplacement(G);
-			tondeuse1.deplacement(A);
-			tondeuse1.deplacement(G);
-			tondeuse1.deplacement(A);
-			tondeuse1.deplacement(G);
-			tondeuse1.deplacement(A);
-			tondeuse1.deplacement(A);
-			System.out.println(tondeuse1.toString());
-			tondeuse2.deplacement(A);
-			tondeuse2.deplacement(A);
-			tondeuse2.deplacement(D);
-			tondeuse2.deplacement(A);
-			tondeuse2.deplacement(A);
-			tondeuse2.deplacement(D);
-			tondeuse2.deplacement(A);
-			tondeuse2.deplacement(D);
-			tondeuse2.deplacement(D);
-			tondeuse2.deplacement(A);
-			System.out.println(tondeuse2.toString());
-		} catch (Exception e) {
-			System.out.println(e.getMessage());
-		}
-		*/
+	private DemarreTondeuse() {
 	}
 
+	public static void main(String[] args) {
+		IGrille pelouse = new Grille(5, 5);
+		Tondeuse tondeuse1 = new Tondeuse(pelouse, 1, 2, NORTH);
+		Tondeuse tondeuse2 = new Tondeuse(pelouse, 3, 3, EAST);
+
+		executerEtAfficher(tondeuse1, new EDeplacement[] { G, A, G, A, G, A, G, A, A });
+		executerEtAfficher(tondeuse2, new EDeplacement[] { A, A, D, A, A, D, A, D, D, A });
+	}
+
+	static void executerEtAfficher(Tondeuse tondeuse, EDeplacement[] sequence) {
+		RobotManager manager = new RobotManager(tondeuse, new TondeuseDeplacementStrategy());
+		try {
+			for (EDeplacement deplacement : sequence) {
+				manager.deplacement(deplacement);
+			}
+			System.out.println(tondeuse);
+		} catch (DeplacementException e) {
+			System.out.println(e.getMessage());
+		}
+	}
 }

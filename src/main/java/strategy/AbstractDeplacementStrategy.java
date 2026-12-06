@@ -1,51 +1,47 @@
 package strategy;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import enumerations.EDeplacement;
+import enumerations.EDirection;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 
-public abstract class AbstractDeplacementStrategy implements IDeplacementStrategy{
+public abstract class AbstractDeplacementStrategy implements IDeplacementStrategy {
 
-    @Override
-    public void deplacer(IRobot robot, EDeplacement deplacement) throws DeplacementException
-    {
-        switch(deplacement)
-        {
-            case A:
-                avancer(robot);
-                break;
-            case D:
-                robot.setSens(robot.getSens().droite());
-                break;
-            case G:
-                robot.setSens(robot.getSens().gauche());
-                break;
-            default:
-                break;
-        }
+    @FunctionalInterface
+    protected interface ActionDeplacement {
+        void executer(IRobot robot, EDeplacement deplacement) throws DeplacementException;
     }
 
-    private void avancer(IRobot robot) throws DeplacementException
-    {
-        int x = robot.getCaseFinale().getX();
-        int y = robot.getCaseFinale().getY();
-        switch(robot.getSens())
-        {
-            case NORTH:
-                y = y - 1;
-                break;
-            case EAST:
-                x = x + 1;
-                break;
-            case WEST:
-                x = x - 1;
-                break;
-            case SOUTH:
-                y = y + 1;
-                break;
-            default:
-                break;
+    private final Map<EDeplacement, ActionDeplacement> actions = new EnumMap<>(EDeplacement.class);
+
+    protected AbstractDeplacementStrategy() {
+        enregistrerAction(EDeplacement.A, (robot, dep) -> avancer(robot, dep.getNombreCases()));
+        enregistrerAction(EDeplacement.D, (robot, dep) -> robot.setSens(robot.getSens().droite()));
+        enregistrerAction(EDeplacement.G, (robot, dep) -> robot.setSens(robot.getSens().gauche()));
+    }
+
+    protected final void enregistrerAction(EDeplacement deplacement, ActionDeplacement action) {
+        if (deplacement == null || action == null) {
+            throw new IllegalArgumentException("Le déplacement et son action sont obligatoires.");
         }
+        actions.put(deplacement, action);
+    }
+
+    @Override
+    public void deplacer(IRobot robot, EDeplacement deplacement) throws DeplacementException {
+        if (robot == null || deplacement == null) {
+            throw new IllegalArgumentException("Le robot et le déplacement sont obligatoires.");
+        }
+        actions.get(deplacement).executer(robot, deplacement);
+    }
+
+    private void avancer(IRobot robot, int nombreCases) throws DeplacementException {
+        EDirection sens = robot.getSens();
+        int x = robot.getCaseFinale().getX() + sens.getDx() * nombreCases;
+        int y = robot.getCaseFinale().getY() + sens.getDy() * nombreCases;
         appliquerDeplacement(robot, x, y);
     }
 

@@ -3,15 +3,22 @@ package start;
 import java.io.FileNotFoundException;
 
 import dao.FileReader;
+import interfaces.IFileReader;
 
-public class ReadFile {
+public final class ReadFile {
+
+	private ReadFile() {
+	}
 
 	public static void main(String[] args) {
-		FileReader reader = new FileReader();
+		afficherContenu(new FileReader());
+	}
+
+	static void afficherContenu(IFileReader reader) {
 		try {
 			System.out.println(reader.read());
 		} catch (FileNotFoundException e) {
-			e.printStackTrace();
+			System.out.println(e.getMessage());
 		}
 	}
 }

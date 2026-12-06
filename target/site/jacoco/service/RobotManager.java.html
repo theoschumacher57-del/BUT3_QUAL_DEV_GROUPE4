@@ -20,16 +20,25 @@ public class RobotManager {
 <span class="fc" id="L20">    }</span>
 
 <span class="fc" id="L22">    public RobotManager(IRobot robot, IDeplacementStrategy strategy) {</span>
-<span class="fc" id="L23">        this.robot = robot;</span>
-<span class="fc" id="L24">        this.strategy = strategy;</span>
-<span class="fc" id="L25">    }</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (robot == null) {</span>
+<span class="fc" id="L24">            throw new IllegalArgumentException(&quot;Le robot est obligatoire.&quot;);</span>
+        }
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L27">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+        }
+<span class="fc" id="L29">        this.robot = robot;</span>
+<span class="fc" id="L30">        this.strategy = strategy;</span>
+<span class="fc" id="L31">    }</span>
 
     public void setStrategy(IDeplacementStrategy strategy) {
-<span class="fc" id="L28">        this.strategy = strategy;</span>
-<span class="fc" id="L29">    }</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L35">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+        }
+<span class="fc" id="L37">        this.strategy = strategy;</span>
+<span class="fc" id="L38">    }</span>
 
     public void deplacement(EDeplacement deplacement) throws DeplacementException {
-<span class="fc" id="L32">        strategy.deplacer(robot, deplacement);</span>
-<span class="fc" id="L33">    }</span>
+<span class="fc" id="L41">        strategy.deplacer(robot, deplacement);</span>
+<span class="fc" id="L42">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

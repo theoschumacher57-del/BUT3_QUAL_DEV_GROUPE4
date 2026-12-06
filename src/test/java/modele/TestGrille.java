@@ -58,4 +58,24 @@ public class TestGrille {
         Assert.assertFalse(grille.contient(6, 6));
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetCaseHorsBornesNegativesRefuse() {
+        grille.getCase(1, -1);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetCaseHorsBornesSuperieuresRefuse() {
+        grille.getCase(6, 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationLignesNegativesRefusee() {
+        new Grille(-1, 5);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationColonnesNegativesRefusee() {
+        new Grille(5, -1);
+    }
+
 }

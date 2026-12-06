@@ -2,35 +2,68 @@
 
 import enumerations.ECommandeDrone;
 import exceptions.DeplacementException;
-import modele.Drone;
+import interfaces.IDrone;
+import interfaces.IDroneNavigator;
+import interfaces.IDronePilot;
+import modele.Position3D;
 import strategy.DroneVolStrategy;
 import strategy.IDroneStrategy;
 
+public class DroneManager implements IDronePilot {
 
-public class DroneManager {
-
-    private final Drone drone;
+    private final IDrone drone;
     private IDroneStrategy strategy;
+    private final IDroneNavigator navigator;
 
-    public DroneManager(Drone drone) {
-<span class="fc" id="L16">        this(drone, new DroneVolStrategy());</span>
-<span class="fc" id="L17">    }</span>
+    public DroneManager(IDrone drone) {
+<span class="fc" id="L19">        this(drone, new DroneVolStrategy());</span>
+<span class="fc" id="L20">    }</span>
 
-<span class="fc" id="L19">    public DroneManager(Drone drone, IDroneStrategy strategy) {</span>
-<span class="fc" id="L20">        this.drone = drone;</span>
-<span class="fc" id="L21">        this.strategy = strategy;</span>
-<span class="fc" id="L22">    }</span>
+    public DroneManager(IDrone drone, IDroneStrategy strategy) {
+<span class="fc" id="L23">        this(drone, strategy, null);</span>
+<span class="fc" id="L24">    }</span>
+
+<span class="fc" id="L26">    public DroneManager(IDrone drone, IDroneStrategy strategy, IDroneNavigator navigator) {</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (drone == null) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;Le drone est obligatoire.&quot;);</span>
+        }
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L31">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+        }
+<span class="fc" id="L33">        this.drone = drone;</span>
+<span class="fc" id="L34">        this.strategy = strategy;</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        this.navigator = navigator != null ? navigator : new DroneNavigator(this);</span>
+<span class="fc" id="L36">    }</span>
 
     public void setStrategy(IDroneStrategy strategy) {
-<span class="fc" id="L25">        this.strategy = strategy;</span>
-<span class="fc" id="L26">    }</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L40">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+        }
+<span class="fc" id="L42">        this.strategy = strategy;</span>
+<span class="fc" id="L43">    }</span>
 
+    @Override
     public void commande(ECommandeDrone commande) throws DeplacementException {
-<span class="fc" id="L29">        strategy.executer(drone, commande);</span>
-<span class="fc" id="L30">    }</span>
+<span class="fc" id="L47">        strategy.executer(drone, commande);</span>
+<span class="fc" id="L48">    }</span>
 
-    public Drone getDrone() {
-<span class="fc" id="L33">        return drone;</span>
+    @Override
+    public IDrone getDrone() {
+<span class="fc" id="L52">        return drone;</span>
     }
+
+    /**
+     * US8 : Délègue au navigateur le calcul et l'exécution du trajet vers une cible (X, Y, Z).
+     */
+    public void allerVers(Position3D cible) throws DeplacementException {
+<span class="fc" id="L59">        navigator.allerVers(cible);</span>
+<span class="fc" id="L60">    }</span>
+
+    /**
+     * US9 : Délègue au navigateur le retour à la position initiale (X0, Y0) et l'atterrissage.
+     */
+    public void retourPointDeDepart() throws DeplacementException {
+<span class="fc" id="L66">        navigator.retourPointDeDepart();</span>
+<span class="fc" id="L67">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,15 +1,17 @@
 package modele;
 
 import enumerations.EDirection;
+import interfaces.IDrone;
+import interfaces.IPerimetre;
 
-public class Drone {
+public class Drone implements IDrone {
 
-    private final Perimetre perimetre;
+    private final IPerimetre perimetre;
     private final Position3D positionDepart;
     private Position3D position;
     private EDirection sens;
 
-    public Drone(Position3D position, EDirection sens, Perimetre perimetre) {
+    public Drone(Position3D position, EDirection sens, IPerimetre perimetre) {
         if (perimetre == null) {
             throw new IllegalArgumentException("Le périmètre est obligatoire.");
         }
@@ -23,23 +25,28 @@ public class Drone {
         this.position = position;
     }
 
+    @Override
     public Position3D getPosition() {
         return position;
     }
 
+    @Override
     public void setPosition(Position3D position) {
         verifierDansPerimetre(position);
         this.position = position;
     }
 
+    @Override
     public Position3D getPositionDepart() {
         return positionDepart;
     }
 
+    @Override
     public EDirection getSens() {
         return sens;
     }
 
+    @Override
     public void setSens(EDirection sens) {
         if (sens == null) {
             throw new IllegalArgumentException("L'orientation est obligatoire.");
@@ -47,7 +54,8 @@ public class Drone {
         this.sens = sens;
     }
 
-    public Perimetre getPerimetre() {
+    @Override
+    public IPerimetre getPerimetre() {
         return perimetre;
     }
 
@@ -64,6 +72,7 @@ public class Drone {
                 + ", Z = " + position.getZ() + ", orienté : " + sens;
     }
 
+    @Override
     public boolean estEnVol() {
         return position.getZ() > 0;
     }

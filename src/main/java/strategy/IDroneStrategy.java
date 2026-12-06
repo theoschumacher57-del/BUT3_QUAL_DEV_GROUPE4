@@ -2,9 +2,9 @@ package strategy;
 
 import enumerations.ECommandeDrone;
 import exceptions.DeplacementException;
-import modele.Drone;
+import interfaces.IDrone;
 
 public interface IDroneStrategy {
 
-    void executer(Drone drone, ECommandeDrone commande) throws DeplacementException;
+    void executer(IDrone drone, ECommandeDrone commande) throws DeplacementException;
 }

@@ -95,4 +95,19 @@ public class TestRobotManager {
 			assertEquals(NORTH, t.getSens());
 		}
 	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testCreationSansRobotRefusee() {
+		new RobotManager(null, new TondeuseDeplacementStrategy());
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testCreationSansStrategieRefusee() {
+		new RobotManager(new Tondeuse(5, 5, 0, 0, NORTH), null);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testSetStrategyNullRefuse() {
+		new RobotManager(new Tondeuse(5, 5, 0, 0, NORTH)).setStrategy(null);
+	}
 }

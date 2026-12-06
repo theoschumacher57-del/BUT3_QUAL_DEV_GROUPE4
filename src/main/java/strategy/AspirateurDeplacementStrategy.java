@@ -11,10 +11,10 @@ public class AspirateurDeplacementStrategy extends AbstractDeplacementStrategy {
 
 	@Override
 	protected void appliquerDeplacement(IRobot robot, int x, int y) {
-		if(robot.getPelouse().contient(x, y)){
+		if (robot.getPelouse().contient(x, y)) {
 			robot.setCaseFinale(robot.getPelouse().getCase(x, y));
-		}else{
-			robot.setSens(robot.getSens().droite().droite());
+		} else {
+			robot.setSens(robot.getSens().oppose());
 		}
 	}
 }

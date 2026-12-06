@@ -2,16 +2,17 @@ package modele;
 
 import enumerations.EDirection;
 import exceptions.DeplacementException;
+import interfaces.IGrille;
 import org.junit.Assert;
 import org.junit.Test;
 import service.RobotManager;
 import strategy.TondeuseDeplacementStrategy;
 
 import static enumerations.EDeplacement.*;
-import static enumerations.EDeplacement.D;
 import static enumerations.EDirection.EAST;
 import static enumerations.EDirection.NORTH;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 public class TestTondeuse {
@@ -77,6 +78,35 @@ public class TestTondeuse {
         Tondeuse tondeuse = new Tondeuse(5, 5, 0, 0, NORTH);
         manager = new RobotManager(tondeuse, new TondeuseDeplacementStrategy());
         manager.deplacement(A);
+    }
+
+    @Test
+    public void testInjectionGrillePartagee() {
+        IGrille pelouse = new Grille(5, 5);
+        Tondeuse tondeuse = new Tondeuse(pelouse, 2, 3, EDirection.NORTH);
+        assertSame(pelouse, tondeuse.getPelouse());
+        Assert.assertEquals(2, tondeuse.getCaseDepart().getX());
+        Assert.assertEquals(3, tondeuse.getCaseDepart().getY());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationSansGrilleRefusee() {
+        new Tondeuse((IGrille) null, 0, 0, NORTH);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationSansSensRefusee() {
+        new Tondeuse(5, 5, 0, 0, null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetSensNullRefuse() {
+        new Tondeuse(5, 5, 0, 0, NORTH).setSens(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetCaseFinaleNullRefuse() {
+        new Tondeuse(5, 5, 0, 0, NORTH).setCaseFinale(null);
     }
 
 }

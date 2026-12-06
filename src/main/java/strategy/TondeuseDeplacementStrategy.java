@@ -11,10 +11,9 @@ public class TondeuseDeplacementStrategy extends AbstractDeplacementStrategy {
 
 	@Override
 	protected void appliquerDeplacement(IRobot robot, int x, int y) throws DeplacementException {
-		try {
-			robot.setCaseFinale(robot.getPelouse().getCase(x, y));
-		} catch (Exception e) {
+		if (!robot.getPelouse().contient(x, y)) {
 			throw new DeplacementException("Déplacement Impossible !");
 		}
+		robot.setCaseFinale(robot.getPelouse().getCase(x, y));
 	}
 }
