@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Position3D.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Robot</a> &gt; <a href="index.source.html" class="el_package">modele</a> &gt; <span class="el_source">Position3D.java</span></div><h1>Position3D.java</h1><pre class="source lang-java linenums">package modele;
+
+public final class Position3D {
+
+    private final int x;
+    private final int y;
+    private final int z;
+
+<span class="fc" id="L9">    public Position3D(int x, int y, int z) {</span>
+<span class="fc" id="L10">        this.x = x;</span>
+<span class="fc" id="L11">        this.y = y;</span>
+<span class="fc" id="L12">        this.z = z;</span>
+<span class="fc" id="L13">    }</span>
+
+    public int getY() {
+<span class="fc" id="L16">        return y;</span>
+    }
+
+    public int getX() {
+<span class="fc" id="L20">        return x;</span>
+    }
+
+    public int getZ() {
+<span class="fc" id="L24">        return z;</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="fc" id="L29">        return &quot;(&quot; + x + &quot;, &quot; + y + &quot;, &quot; + z + &quot;)&quot;;</span>
+    }
+
+    @Override
+    public boolean equals(Object autre){
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (this == autre){</span>
+<span class="fc" id="L35">            return true;</span>
+        }
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (!(autre instanceof Position3D)){</span>
+<span class="fc" id="L38">            return false;</span>
+        }
+<span class="fc" id="L40">        Position3D position = (Position3D) autre;</span>
+<span class="fc bfc" id="L41" title="All 6 branches covered.">        return x == position.x &amp;&amp; y == position.y &amp;&amp; z == position.z;</span>
+    }
+
+    @Override
+    public int hashCode(){
+<span class="fc" id="L46">        return 31 * (31 * x + y) + z;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

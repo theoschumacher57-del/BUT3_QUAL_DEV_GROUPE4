@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Drone.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Robot</a> &gt; <a href="index.source.html" class="el_package">modele</a> &gt; <span class="el_source">Drone.java</span></div><h1>Drone.java</h1><pre class="source lang-java linenums">package modele;
+
+import enumerations.EDirection;
+
+public class Drone {
+
+    private final Perimetre perimetre;
+    private final Position3D positionDepart;
+    private Position3D position;
+    private EDirection sens;
+
+<span class="fc" id="L12">    public Drone(Position3D position, EDirection sens, Perimetre perimetre) {</span>
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        if (perimetre == null) {</span>
+<span class="fc" id="L14">            throw new IllegalArgumentException(&quot;Le périmètre est obligatoire.&quot;);</span>
+        }
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        if (sens == null) {</span>
+<span class="fc" id="L17">            throw new IllegalArgumentException(&quot;L'orientation est obligatoire.&quot;);</span>
+        }
+<span class="fc" id="L19">        this.perimetre = perimetre;</span>
+<span class="fc" id="L20">        this.sens = sens;</span>
+<span class="fc" id="L21">        verifierDansPerimetre(position);</span>
+<span class="fc" id="L22">        this.positionDepart = position;</span>
+<span class="fc" id="L23">        this.position = position;</span>
+<span class="fc" id="L24">    }</span>
+
+    public Position3D getPosition() {
+<span class="fc" id="L27">        return position;</span>
+    }
+
+    public void setPosition(Position3D position) {
+<span class="fc" id="L31">        verifierDansPerimetre(position);</span>
+<span class="fc" id="L32">        this.position = position;</span>
+<span class="fc" id="L33">    }</span>
+
+    public Position3D getPositionDepart() {
+<span class="fc" id="L36">        return positionDepart;</span>
+    }
+
+    public EDirection getSens() {
+<span class="fc" id="L40">        return sens;</span>
+    }
+
+    public void setSens(EDirection sens) {
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (sens == null) {</span>
+<span class="fc" id="L45">            throw new IllegalArgumentException(&quot;L'orientation est obligatoire.&quot;);</span>
+        }
+<span class="fc" id="L47">        this.sens = sens;</span>
+<span class="fc" id="L48">    }</span>
+
+    public Perimetre getPerimetre() {
+<span class="fc" id="L51">        return perimetre;</span>
+    }
+
+    private void verifierDansPerimetre(Position3D position) {
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (!perimetre.contient(position)) {</span>
+<span class="fc" id="L56">            throw new IllegalArgumentException(&quot;La position &quot; + position</span>
+                    + &quot; est hors du périmètre autorisé &quot; + perimetre + &quot;.&quot;);
+        }
+<span class="fc" id="L59">    }</span>
+
+    @Override
+    public String toString() {
+<span class="fc" id="L63">        return &quot;Drone : position X = &quot; + position.getX() + &quot;, Y = &quot; + position.getY()</span>
+<span class="fc" id="L64">                + &quot;, Z = &quot; + position.getZ() + &quot;, orienté : &quot; + sens;</span>
+    }
+
+    public boolean estEnVol() {
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        return position.getZ() &gt; 0;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
