@@ -12,6 +12,7 @@ import static org.junit.Assert.fail;
 import org.junit.Before;
 import org.junit.Test;
 
+import enumerations.ECommandeDrone;
 import exceptions.DeplacementException;
 import modele.Drone;
 import modele.Perimetre;
@@ -154,5 +155,33 @@ public class TestDroneVolStrategy {
         strategy.executer(drone, DECOLLER);
         strategy.executer(drone, ATTERRIR);
         assertEquals(drone.getPositionDepart(), drone.getPosition());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testExecuterDroneNullRefuse() throws DeplacementException {
+        strategy.executer(null, DECOLLER);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testExecuterCommandeNulleRefusee() throws DeplacementException {
+        strategy.executer(droneEn(2, 3, 0), null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testEnregistrerActionCommandeNulleRefusee() {
+        new DroneVolStrategy() {
+            {
+                enregistrerAction(null, drone -> {});
+            }
+        };
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testEnregistrerActionNullRefusee() {
+        new DroneVolStrategy() {
+            {
+                enregistrerAction(ECommandeDrone.STATIONNAIRE, null);
+            }
+        };
     }
 }

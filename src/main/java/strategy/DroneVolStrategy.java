@@ -54,10 +54,7 @@ public class DroneVolStrategy implements IDroneStrategy {
             deplacer(drone, commande);
             return;
         }
-        ActionDrone action = actions.get(commande);
-        if (action != null) {
-            action.executer(drone);
-        }
+        actions.get(commande).executer(drone);
     }
 
     private void decoller(IDrone drone) throws DeplacementException {

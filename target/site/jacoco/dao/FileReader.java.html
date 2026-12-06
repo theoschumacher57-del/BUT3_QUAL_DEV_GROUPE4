@@ -13,26 +13,26 @@ public class FileReader implements IFileReader {
 	private final String filePath;
 
 	public FileReader() {
-<span class="nc" id="L16">		this(DEFAULT_FILE);</span>
-<span class="nc" id="L17">	}</span>
+<span class="fc" id="L16">		this(DEFAULT_FILE);</span>
+<span class="fc" id="L17">	}</span>
 
-<span class="nc" id="L19">	public FileReader(String filePath) {</span>
-<span class="nc bnc" id="L20" title="All 4 branches missed.">		if (filePath == null || filePath.trim().isEmpty()) {</span>
-<span class="nc" id="L21">			throw new IllegalArgumentException(&quot;Le chemin du fichier est obligatoire.&quot;);</span>
+<span class="fc" id="L19">	public FileReader(String filePath) {</span>
+<span class="fc bfc" id="L20" title="All 4 branches covered.">		if (filePath == null || filePath.trim().isEmpty()) {</span>
+<span class="fc" id="L21">			throw new IllegalArgumentException(&quot;Le chemin du fichier est obligatoire.&quot;);</span>
 		}
-<span class="nc" id="L23">		this.filePath = filePath;</span>
-<span class="nc" id="L24">	}</span>
+<span class="fc" id="L23">		this.filePath = filePath;</span>
+<span class="fc" id="L24">	}</span>
 
 	@Override
 	public String read() throws FileNotFoundException {
-<span class="nc" id="L28">		File doc = new File(filePath);</span>
-<span class="nc" id="L29">		StringBuilder content = new StringBuilder();</span>
-<span class="nc" id="L30">		try (Scanner scanner = new Scanner(doc)) {</span>
-<span class="nc bnc" id="L31" title="All 2 branches missed.">			while (scanner.hasNextLine()) {</span>
-<span class="nc" id="L32">				content.append(scanner.nextLine());</span>
+<span class="fc" id="L28">		File doc = new File(filePath);</span>
+<span class="fc" id="L29">		StringBuilder content = new StringBuilder();</span>
+<span class="fc" id="L30">		try (Scanner scanner = new Scanner(doc)) {</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">			while (scanner.hasNextLine()) {</span>
+<span class="fc" id="L32">				content.append(scanner.nextLine());</span>
 			}
 		}
-<span class="nc" id="L35">		return content.toString();</span>
+<span class="fc" id="L35">		return content.toString();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

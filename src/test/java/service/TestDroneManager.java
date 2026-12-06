@@ -19,6 +19,7 @@ import interfaces.IDrone;
 import modele.Drone;
 import modele.Perimetre;
 import modele.Position3D;
+import strategy.DroneVolStrategy;
 import strategy.IDroneStrategy;
 
 public class TestDroneManager {
@@ -85,5 +86,20 @@ public class TestDroneManager {
         DroneManager manager = new DroneManager(drone);
         manager.commande(DECOLLER);
         manager.commande(DECOLLER);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationSansDroneRefusee() {
+        new DroneManager(null, new DroneVolStrategy());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationSansStrategieRefusee() {
+        new DroneManager(drone, null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetStrategyNullRefuse() {
+        new DroneManager(drone).setStrategy(null);
     }
 }

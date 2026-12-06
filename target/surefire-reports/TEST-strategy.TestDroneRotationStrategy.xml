@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="strategy.TestDroneRotationStrategy" time="0.001" tests="7" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="strategy.TestDroneRotationStrategy" time="0.0" tests="7" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="FR"/>
     <property name="sun.boot.library.path" value="C:\Users\natha\.jdks\openjdk-25.0.2\bin"/>
-    <property name="sun.java.command" value="C:\Users\natha\AppData\Local\Temp\surefire1795852817091099974\surefirebooter-20261206154845986_3.jar C:\Users\natha\AppData\Local\Temp\surefire1795852817091099974 2026-12-06T15-48-45_838-jvmRun1 surefire-20261206154845986_1tmp surefire_0-20261206154845986_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\natha\AppData\Local\Temp\surefire8705612251993334718\surefirebooter-20261206160644815_3.jar C:\Users\natha\AppData\Local\Temp\surefire8705612251993334718 2026-12-06T16-06-44_641-jvmRun1 surefire-20261206160644815_1tmp surefire_0-20261206160644815_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\target\test-classes;C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\target\classes;C:\Users\natha\.m2\repository\junit\junit\4.4\junit-4.4.jar;C:\Users\natha\.m2\repository\org\mockito\mockito-all\1.10.19\mockito-all-1.10.19.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\natha\AppData\Local\Temp\surefire1795852817091099974\surefirebooter-20261206154845986_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\natha\AppData\Local\Temp\surefire8705612251993334718\surefirebooter-20261206160644815_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.2+10-69"/>
@@ -60,10 +60,10 @@
     <property name="java.class.version" value="69.0"/>
   </properties>
   <testcase name="testQuatreQuartsDeTourRamenentALOrientationDeDepart" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
-  <testcase name="testPivoterADroiteTourneDe90Degres" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
-  <testcase name="testPivoterAGaucheTourneDe90Degres" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
-  <testcase name="testRotationPossibleAuSolSansDecoller" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
-  <testcase name="testRotationPossibleAuBordDuPerimetre" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
-  <testcase name="testRotationNeChangePasLaPosition" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
   <testcase name="testGaucheAnnuleDroite" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
+  <testcase name="testPivoterAGaucheTourneDe90Degres" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
+  <testcase name="testRotationNeChangePasLaPosition" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
+  <testcase name="testRotationPossibleAuSolSansDecoller" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
+  <testcase name="testPivoterADroiteTourneDe90Degres" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
+  <testcase name="testRotationPossibleAuBordDuPerimetre" classname="strategy.TestDroneRotationStrategy" time="0.0"/>
 </testsuite>

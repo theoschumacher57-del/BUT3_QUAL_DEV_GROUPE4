@@ -12,6 +12,7 @@ import static org.junit.Assert.assertEquals;
 import org.junit.Before;
 import org.junit.Test;
 
+import enumerations.EDeplacement;
 import exceptions.DeplacementException;
 import modele.Tondeuse;
 
@@ -109,5 +110,33 @@ public class TestTondeuseDeplacementStrategy {
 		}
 		assertEquals(0, t.getCaseFinale().getX());
 		assertEquals(0, t.getCaseFinale().getY());
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testDeplacerRobotNullRefuse() throws DeplacementException {
+		strategy.deplacer(null, A);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testDeplacerInstructionNulleRefusee() throws DeplacementException {
+		strategy.deplacer(new Tondeuse(5, 5, 0, 0, NORTH), null);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testEnregistrerActionDeplacementNullRefuse() {
+		new TondeuseDeplacementStrategy() {
+			{
+				enregistrerAction(null, (robot, dep) -> {});
+			}
+		};
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testEnregistrerActionNullRefusee() {
+		new TondeuseDeplacementStrategy() {
+			{
+				enregistrerAction(EDeplacement.A, null);
+			}
+		};
 	}
 }

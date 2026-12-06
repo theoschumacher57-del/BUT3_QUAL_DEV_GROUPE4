@@ -41,8 +41,8 @@ public class DroneNavigator implements IDroneNavigator {
 
         boolean deplacementHorizontal = actuelle.getX() != cible.getX() || actuelle.getY() != cible.getY();
 
-        // Décollage automatique si le drone est au sol et doit bouger ou monter
-        if (!drone.estEnVol() && (deplacementHorizontal || cible.getZ() > ALTITUDE_SOL)) {
+        // Décollage automatique si le drone est au sol avant de bouger ou changer d'altitude
+        if (!drone.estEnVol()) {
             pilot.commande(ECommandeDrone.DECOLLER);
         }
 
@@ -63,9 +63,6 @@ public class DroneNavigator implements IDroneNavigator {
         Position3D depart = pilot.getDrone().getPositionDepart();
         Position3D cibleSol = new Position3D(depart.getX(), depart.getY(), ALTITUDE_SOL);
         allerVers(cibleSol);
-        if (pilot.getDrone().estEnVol()) {
-            pilot.commande(ECommandeDrone.ATTERRIR);
-        }
     }
 
     private void ajusterAltitude(int zCible) throws DeplacementException {

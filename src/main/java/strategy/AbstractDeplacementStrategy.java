@@ -32,13 +32,10 @@ public abstract class AbstractDeplacementStrategy implements IDeplacementStrateg
 
     @Override
     public void deplacer(IRobot robot, EDeplacement deplacement) throws DeplacementException {
-        if (robot == null) {
-            throw new IllegalArgumentException("Le robot est obligatoire.");
+        if (robot == null || deplacement == null) {
+            throw new IllegalArgumentException("Le robot et le déplacement sont obligatoires.");
         }
-        ActionDeplacement action = deplacement == null ? null : actions.get(deplacement);
-        if (action != null) {
-            action.executer(robot, deplacement);
-        }
+        actions.get(deplacement).executer(robot, deplacement);
     }
 
     private void avancer(IRobot robot, int nombreCases) throws DeplacementException {

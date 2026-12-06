@@ -39,59 +39,56 @@ public class DroneVolStrategy implements IDroneStrategy {
 <span class="fc" id="L39">    }</span>
 
     protected final void enregistrerAction(ECommandeDrone commande, ActionDrone action) {
-<span class="pc bpc" id="L42" title="2 of 4 branches missed.">        if (commande == null || action == null) {</span>
-<span class="nc" id="L43">            throw new IllegalArgumentException(&quot;La commande et son action sont obligatoires.&quot;);</span>
+<span class="fc bfc" id="L42" title="All 4 branches covered.">        if (commande == null || action == null) {</span>
+<span class="fc" id="L43">            throw new IllegalArgumentException(&quot;La commande et son action sont obligatoires.&quot;);</span>
         }
 <span class="fc" id="L45">        actions.put(commande, action);</span>
 <span class="fc" id="L46">    }</span>
 
     @Override
     public void executer(IDrone drone, ECommandeDrone commande) throws DeplacementException {
-<span class="pc bpc" id="L50" title="2 of 4 branches missed.">        if (drone == null || commande == null) {</span>
-<span class="nc" id="L51">            throw new IllegalArgumentException(&quot;Le drone et la commande sont obligatoires.&quot;);</span>
+<span class="fc bfc" id="L50" title="All 4 branches covered.">        if (drone == null || commande == null) {</span>
+<span class="fc" id="L51">            throw new IllegalArgumentException(&quot;Le drone et la commande sont obligatoires.&quot;);</span>
         }
 <span class="fc bfc" id="L53" title="All 2 branches covered.">        if (commande.estDeplacement()) {</span>
 <span class="fc" id="L54">            deplacer(drone, commande);</span>
 <span class="fc" id="L55">            return;</span>
         }
-<span class="fc" id="L57">        ActionDrone action = actions.get(commande);</span>
-<span class="pc bpc" id="L58" title="1 of 2 branches missed.">        if (action != null) {</span>
-<span class="fc" id="L59">            action.executer(drone);</span>
-        }
-<span class="fc" id="L61">    }</span>
+<span class="fc" id="L57">        actions.get(commande).executer(drone);</span>
+<span class="fc" id="L58">    }</span>
 
     private void decoller(IDrone drone) throws DeplacementException {
-<span class="fc bfc" id="L64" title="All 2 branches covered.">        if (drone.estEnVol()) {</span>
-<span class="fc" id="L65">            throw new DeplacementException(&quot;Décollage impossible : le drone est déjà en vol.&quot;);</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (drone.estEnVol()) {</span>
+<span class="fc" id="L62">            throw new DeplacementException(&quot;Décollage impossible : le drone est déjà en vol.&quot;);</span>
         }
-<span class="fc" id="L67">        changerAltitude(drone, ALTITUDE_DECOLLAGE);</span>
-<span class="fc" id="L68">    }</span>
+<span class="fc" id="L64">        changerAltitude(drone, ALTITUDE_DECOLLAGE);</span>
+<span class="fc" id="L65">    }</span>
 
     private void atterrir(IDrone drone) throws DeplacementException {
-<span class="fc" id="L71">        changerAltitude(drone, ALTITUDE_SOL);</span>
-<span class="fc" id="L72">    }</span>
+<span class="fc" id="L68">        changerAltitude(drone, ALTITUDE_SOL);</span>
+<span class="fc" id="L69">    }</span>
 
     private void changerAltitude(IDrone drone, int altitude) throws DeplacementException {
-<span class="fc" id="L75">        Position3D actuelle = drone.getPosition();</span>
-<span class="fc" id="L76">        allerA(drone, new Position3D(actuelle.getX(), actuelle.getY(), altitude));</span>
-<span class="fc" id="L77">    }</span>
+<span class="fc" id="L72">        Position3D actuelle = drone.getPosition();</span>
+<span class="fc" id="L73">        allerA(drone, new Position3D(actuelle.getX(), actuelle.getY(), altitude));</span>
+<span class="fc" id="L74">    }</span>
 
     private void deplacer(IDrone drone, ECommandeDrone commande) throws DeplacementException {
-<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (!drone.estEnVol()) {</span>
-<span class="fc" id="L81">            throw new DeplacementException(&quot;Déplacement impossible : le drone est au sol, il doit d'abord décoller.&quot;);</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        if (!drone.estEnVol()) {</span>
+<span class="fc" id="L78">            throw new DeplacementException(&quot;Déplacement impossible : le drone est au sol, il doit d'abord décoller.&quot;);</span>
         }
-<span class="fc" id="L83">        Position3D actuelle = drone.getPosition();</span>
-<span class="fc" id="L84">        allerA(drone, new Position3D(actuelle.getX() + commande.getDx(),</span>
-<span class="fc" id="L85">                actuelle.getY() + commande.getDy(),</span>
-<span class="fc" id="L86">                actuelle.getZ() + commande.getDz()));</span>
-<span class="fc" id="L87">    }</span>
+<span class="fc" id="L80">        Position3D actuelle = drone.getPosition();</span>
+<span class="fc" id="L81">        allerA(drone, new Position3D(actuelle.getX() + commande.getDx(),</span>
+<span class="fc" id="L82">                actuelle.getY() + commande.getDy(),</span>
+<span class="fc" id="L83">                actuelle.getZ() + commande.getDz()));</span>
+<span class="fc" id="L84">    }</span>
 
     private void allerA(IDrone drone, Position3D nouvelle) throws DeplacementException {
-<span class="fc bfc" id="L90" title="All 2 branches covered.">        if (!drone.getPerimetre().contient(nouvelle)) {</span>
-<span class="fc" id="L91">            throw new DeplacementException(&quot;Déplacement impossible : &quot; + nouvelle</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (!drone.getPerimetre().contient(nouvelle)) {</span>
+<span class="fc" id="L88">            throw new DeplacementException(&quot;Déplacement impossible : &quot; + nouvelle</span>
                     + &quot; est hors du périmètre autorisé.&quot;);
         }
-<span class="fc" id="L94">        drone.setPosition(nouvelle);</span>
-<span class="fc" id="L95">    }</span>
+<span class="fc" id="L91">        drone.setPosition(nouvelle);</span>
+<span class="fc" id="L92">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

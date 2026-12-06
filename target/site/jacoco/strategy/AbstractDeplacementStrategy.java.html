@@ -24,29 +24,26 @@ public abstract class AbstractDeplacementStrategy implements IDeplacementStrateg
 <span class="fc" id="L24">    }</span>
 
     protected final void enregistrerAction(EDeplacement deplacement, ActionDeplacement action) {
-<span class="pc bpc" id="L27" title="2 of 4 branches missed.">        if (deplacement == null || action == null) {</span>
-<span class="nc" id="L28">            throw new IllegalArgumentException(&quot;Le déplacement et son action sont obligatoires.&quot;);</span>
+<span class="fc bfc" id="L27" title="All 4 branches covered.">        if (deplacement == null || action == null) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;Le déplacement et son action sont obligatoires.&quot;);</span>
         }
 <span class="fc" id="L30">        actions.put(deplacement, action);</span>
 <span class="fc" id="L31">    }</span>
 
     @Override
     public void deplacer(IRobot robot, EDeplacement deplacement) throws DeplacementException {
-<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        if (robot == null) {</span>
-<span class="nc" id="L36">            throw new IllegalArgumentException(&quot;Le robot est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L35" title="All 4 branches covered.">        if (robot == null || deplacement == null) {</span>
+<span class="fc" id="L36">            throw new IllegalArgumentException(&quot;Le robot et le déplacement sont obligatoires.&quot;);</span>
         }
-<span class="pc bpc" id="L38" title="1 of 2 branches missed.">        ActionDeplacement action = deplacement == null ? null : actions.get(deplacement);</span>
-<span class="pc bpc" id="L39" title="1 of 2 branches missed.">        if (action != null) {</span>
-<span class="fc" id="L40">            action.executer(robot, deplacement);</span>
-        }
-<span class="fc" id="L42">    }</span>
+<span class="fc" id="L38">        actions.get(deplacement).executer(robot, deplacement);</span>
+<span class="fc" id="L39">    }</span>
 
     private void avancer(IRobot robot, int nombreCases) throws DeplacementException {
-<span class="fc" id="L45">        EDirection sens = robot.getSens();</span>
-<span class="fc" id="L46">        int x = robot.getCaseFinale().getX() + sens.getDx() * nombreCases;</span>
-<span class="fc" id="L47">        int y = robot.getCaseFinale().getY() + sens.getDy() * nombreCases;</span>
-<span class="fc" id="L48">        appliquerDeplacement(robot, x, y);</span>
-<span class="fc" id="L49">    }</span>
+<span class="fc" id="L42">        EDirection sens = robot.getSens();</span>
+<span class="fc" id="L43">        int x = robot.getCaseFinale().getX() + sens.getDx() * nombreCases;</span>
+<span class="fc" id="L44">        int y = robot.getCaseFinale().getY() + sens.getDy() * nombreCases;</span>
+<span class="fc" id="L45">        appliquerDeplacement(robot, x, y);</span>
+<span class="fc" id="L46">    }</span>
 
     protected abstract void appliquerDeplacement(IRobot robot, int x, int y) throws DeplacementException;
 }

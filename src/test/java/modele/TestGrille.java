@@ -68,4 +68,14 @@ public class TestGrille {
         grille.getCase(6, 0);
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationLignesNegativesRefusee() {
+        new Grille(-1, 5);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCreationColonnesNegativesRefusee() {
+        new Grille(5, -1);
+    }
+
 }

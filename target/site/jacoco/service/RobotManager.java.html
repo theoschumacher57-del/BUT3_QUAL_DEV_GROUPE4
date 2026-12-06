@@ -20,19 +20,19 @@ public class RobotManager {
 <span class="fc" id="L20">    }</span>
 
 <span class="fc" id="L22">    public RobotManager(IRobot robot, IDeplacementStrategy strategy) {</span>
-<span class="pc bpc" id="L23" title="1 of 2 branches missed.">        if (robot == null) {</span>
-<span class="nc" id="L24">            throw new IllegalArgumentException(&quot;Le robot est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (robot == null) {</span>
+<span class="fc" id="L24">            throw new IllegalArgumentException(&quot;Le robot est obligatoire.&quot;);</span>
         }
-<span class="pc bpc" id="L26" title="1 of 2 branches missed.">        if (strategy == null) {</span>
-<span class="nc" id="L27">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L27">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
         }
 <span class="fc" id="L29">        this.robot = robot;</span>
 <span class="fc" id="L30">        this.strategy = strategy;</span>
 <span class="fc" id="L31">    }</span>
 
     public void setStrategy(IDeplacementStrategy strategy) {
-<span class="pc bpc" id="L34" title="1 of 2 branches missed.">        if (strategy == null) {</span>
-<span class="nc" id="L35">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L35">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
         }
 <span class="fc" id="L37">        this.strategy = strategy;</span>
 <span class="fc" id="L38">    }</span>

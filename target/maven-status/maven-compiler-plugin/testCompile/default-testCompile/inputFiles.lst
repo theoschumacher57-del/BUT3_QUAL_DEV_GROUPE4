@@ -4,6 +4,7 @@ C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\service\
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\modele\TestGrille.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\strategy\TestAspirateurDeplacementStrategy.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\service\TestDroneNavigation.java
+C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\start\TestStart.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\strategy\TestDroneVolStrategy.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\strategy\TestTondeuseDeplacementStrategy.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\modele\TestDrone.java
@@ -13,5 +14,6 @@ C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\strategy
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\enumerations\TestECommandeDrone.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\service\TestDroneManagerPilotage.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\modele\TestTondeuse.java
+C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\dao\TestFileReader.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\service\TestRobotManager.java
 C:\Users\natha\Documents\github\BUT3_QUAL_DEV_GROUPE4.git\src\test\java\modele\TestPerimetre.java

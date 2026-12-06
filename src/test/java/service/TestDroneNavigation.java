@@ -43,12 +43,30 @@ public class TestDroneNavigation {
     }
 
     @Test
+    public void testAllerVersVerticalUniquementDepuisLeSol() throws DeplacementException {
+        Position3D cible = new Position3D(2, 2, 4);
+        manager.allerVers(cible);
+
+        assertEquals(cible, drone.getPosition());
+        assertTrue(drone.estEnVol());
+    }
+
+    @Test
     public void testAllerVersCibleAuSolAvecDeplacementHorizontal() throws DeplacementException {
         Position3D cible = new Position3D(6, 1, 0);
         manager.allerVers(cible);
 
         assertEquals(cible, drone.getPosition());
         assertFalse(drone.estEnVol());
+    }
+
+    @Test
+    public void testAllerVersCibleHorizontalPurSurXEtSurY() throws DeplacementException {
+        manager.allerVers(new Position3D(5, 2, 3));
+        assertEquals(new Position3D(5, 2, 3), drone.getPosition());
+
+        manager.allerVers(new Position3D(5, 6, 3));
+        assertEquals(new Position3D(5, 6, 3), drone.getPosition());
     }
 
     @Test
@@ -102,6 +120,11 @@ public class TestDroneNavigation {
 
         assertEquals(new Position3D(2, 2, 0), drone.getPosition());
         assertFalse(drone.estEnVol());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testNavigateurSansPiloteRefuse() {
+        new DroneNavigator(null);
     }
 
     @Test

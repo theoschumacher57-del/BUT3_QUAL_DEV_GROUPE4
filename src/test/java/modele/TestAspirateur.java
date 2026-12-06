@@ -4,9 +4,12 @@ import static enumerations.EDirection.NORTH;
 import static enumerations.EDirection.SOUTH;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
+
+import interfaces.IGrille;
 
 public class TestAspirateur {
 
@@ -40,5 +43,12 @@ public class TestAspirateur {
 		assertTrue(s.contains("X = 1"));
 		assertTrue(s.contains("Y = 2"));
 		assertTrue(s.contains("NORTH"));
+	}
+
+	@Test
+	public void testInjectionGrillePartagee() {
+		IGrille grille = new Grille(5, 5);
+		Aspirateur a = new Aspirateur(grille, 1, 3, NORTH);
+		assertSame(grille, a.getPelouse());
 	}
 }

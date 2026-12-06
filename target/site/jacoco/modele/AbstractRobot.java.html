@@ -16,11 +16,11 @@ public abstract class AbstractRobot implements IRobot {
 	private EDirection sens;
 
 <span class="fc" id="L18">	protected AbstractRobot(IGrille pelouse, int posX, int posY, EDirection sens) {</span>
-<span class="pc bpc" id="L19" title="1 of 2 branches missed.">		if (pelouse == null) {</span>
-<span class="nc" id="L20">			throw new IllegalArgumentException(&quot;La grille est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">		if (pelouse == null) {</span>
+<span class="fc" id="L20">			throw new IllegalArgumentException(&quot;La grille est obligatoire.&quot;);</span>
 		}
-<span class="pc bpc" id="L22" title="1 of 2 branches missed.">		if (sens == null) {</span>
-<span class="nc" id="L23">			throw new IllegalArgumentException(&quot;L'orientation est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L22" title="All 2 branches covered.">		if (sens == null) {</span>
+<span class="fc" id="L23">			throw new IllegalArgumentException(&quot;L'orientation est obligatoire.&quot;);</span>
 		}
 <span class="fc" id="L25">		this.pelouse = pelouse;</span>
 <span class="fc" id="L26">		this.caseDepart = pelouse.getCase(posX, posY);</span>
@@ -39,8 +39,8 @@ public abstract class AbstractRobot implements IRobot {
 
 	@Override
 	public void setSens(EDirection sens) {
-<span class="pc bpc" id="L42" title="1 of 2 branches missed.">		if (sens == null) {</span>
-<span class="nc" id="L43">			throw new IllegalArgumentException(&quot;L'orientation est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">		if (sens == null) {</span>
+<span class="fc" id="L43">			throw new IllegalArgumentException(&quot;L'orientation est obligatoire.&quot;);</span>
 		}
 <span class="fc" id="L45">		this.sens = sens;</span>
 <span class="fc" id="L46">	}</span>
@@ -52,8 +52,8 @@ public abstract class AbstractRobot implements IRobot {
 
 	@Override
 	public void setCaseFinale(Case caseFinale) {
-<span class="pc bpc" id="L55" title="1 of 2 branches missed.">		if (caseFinale == null) {</span>
-<span class="nc" id="L56">			throw new IllegalArgumentException(&quot;La case finale est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">		if (caseFinale == null) {</span>
+<span class="fc" id="L56">			throw new IllegalArgumentException(&quot;La case finale est obligatoire.&quot;);</span>
 		}
 <span class="fc" id="L58">		this.caseFinale = caseFinale;</span>
 <span class="fc" id="L59">	}</span>

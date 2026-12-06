@@ -24,11 +24,11 @@ public class DroneManager implements IDronePilot {
 <span class="fc" id="L24">    }</span>
 
 <span class="fc" id="L26">    public DroneManager(IDrone drone, IDroneStrategy strategy, IDroneNavigator navigator) {</span>
-<span class="pc bpc" id="L27" title="1 of 2 branches missed.">        if (drone == null) {</span>
-<span class="nc" id="L28">            throw new IllegalArgumentException(&quot;Le drone est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (drone == null) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;Le drone est obligatoire.&quot;);</span>
         }
-<span class="pc bpc" id="L30" title="1 of 2 branches missed.">        if (strategy == null) {</span>
-<span class="nc" id="L31">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L31">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
         }
 <span class="fc" id="L33">        this.drone = drone;</span>
 <span class="fc" id="L34">        this.strategy = strategy;</span>
@@ -36,8 +36,8 @@ public class DroneManager implements IDronePilot {
 <span class="fc" id="L36">    }</span>
 
     public void setStrategy(IDroneStrategy strategy) {
-<span class="pc bpc" id="L39" title="1 of 2 branches missed.">        if (strategy == null) {</span>
-<span class="nc" id="L40">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L40">            throw new IllegalArgumentException(&quot;La stratégie est obligatoire.&quot;);</span>
         }
 <span class="fc" id="L42">        this.strategy = strategy;</span>
 <span class="fc" id="L43">    }</span>
