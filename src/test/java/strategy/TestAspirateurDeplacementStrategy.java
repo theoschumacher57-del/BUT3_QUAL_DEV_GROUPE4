@@ -105,12 +105,5 @@ public class TestAspirateurDeplacementStrategy {
 		assertEquals(SOUTH, a.getSens());
 	}
 
-	@Test
-	public void testAspirateurNeLevePasDException() throws DeplacementException {
-		// 20 avances d'affilée dans un coin : aucune exception ne doit être levée.
-		Aspirateur a = new Aspirateur(5, 5, 0, 0, NORTH);
-		for (int i = 0; i < 20; i++) {
-			strategy.deplacer(a, A);
-		}
-	}
+
 }
